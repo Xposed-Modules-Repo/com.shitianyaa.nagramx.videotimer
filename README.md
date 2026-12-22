@@ -4,7 +4,7 @@
 
 # Nagram 定时播放
 
-**为 Nagram 和 NagramX 提供后台听视频与音视频定时关闭。**
+**为 Nagram、NagramX 和 Telegram 提供后台听视频与音视频定时关闭。**
 
 [最新版本](https://github.com/Xposed-Modules-Repo/com.shitianyaa.nagramx.videotimer/releases/latest) · [全部版本](https://github.com/Xposed-Modules-Repo/com.shitianyaa.nagramx.videotimer/releases) · [源码与反馈](https://github.com/shitianyaa/NagramXVideoTimerLSP)
 
@@ -16,15 +16,16 @@
 
 | 你使用的宿主 | 下载版本 |
 | --- | --- |
-| Nagram（`xyz.nextalone.nagram`） | [1.3.2（10302）](https://github.com/Xposed-Modules-Repo/com.shitianyaa.nagramx.videotimer/releases/tag/10302-1.3.2) |
-| NagramX（`nu.gpu.nagram`） | [1.3.2（10302）](https://github.com/Xposed-Modules-Repo/com.shitianyaa.nagramx.videotimer/releases/tag/10302-1.3.2) |
+| Nagram（`xyz.nextalone.nagram`） | [1.3.3（10303）](https://github.com/Xposed-Modules-Repo/com.shitianyaa.nagramx.videotimer/releases/tag/10303-1.3.3) |
+| NagramX（`nu.gpu.nagram`） | [1.3.3（10303）](https://github.com/Xposed-Modules-Repo/com.shitianyaa.nagramx.videotimer/releases/tag/10303-1.3.3) |
+| Telegram（`org.telegram.messenger`，实验性支持 13.4.6 构建 74211） | [1.3.3（10303）](https://github.com/Xposed-Modules-Repo/com.shitianyaa.nagramx.videotimer/releases/tag/10303-1.3.3) |
 | NiagramX（`top.nkbe.niagram`） | [1.3.1（10301）](https://github.com/Xposed-Modules-Repo/com.shitianyaa.nagramx.videotimer/releases/tag/10301-1.3.1)，这是支持 NiagramX 的版本 |
 
 1. 在对应版本的 **Assets** 中下载并安装 `NagramTimer-v<版本>-release.apk`。
 2. 打开 LSPosed，在「模块」中启用「Nagram 定时播放」，勾选你实际使用的宿主应用。
 3. 在 Android 应用信息页强制停止宿主，然后重新打开。所有功能都从宿主进入，模块没有独立桌面入口。
 
-官方 **1.3.2** 与官方 **1.3.1** 使用相同的签名证书，可直接覆盖升级。旧版 `1.0.0` 至 `1.1.0` 以及自建 Debug 包使用不同签名，不能直接覆盖。若系统提示签名不一致，先确认 APK 的来源。
+官方 **1.3.3** 与官方 **1.3.2** 使用相同的签名证书，可直接覆盖升级。旧版 `1.0.0` 至 `1.1.0` 以及自建 Debug 包使用不同签名，不能直接覆盖。若系统提示签名不一致，先确认 APK 的来源。
 
 从 1.3.2 起，安装或升级模块后都需要重新启动宿主。之前已打开的宿主进程不会自动载入新版。
 
@@ -92,7 +93,7 @@
 
 ### 卸载或重装前怎么确认下载的是正式包
 
-从本仓对应的 Release 下载文件名以 `-release.apk` 结尾的附件。1.3.2 在本仓和源码仓发布的 APK 内容相同。
+从本仓对应的 Release 下载文件名以 `-release.apk` 结尾的附件。1.3.3 在本仓和源码仓发布的 APK 内容相同。
 
 ## 更新记录和问题反馈
 
