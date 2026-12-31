@@ -1,104 +1,111 @@
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/shitianyaa/NagramXVideoTimerLSP/20e621df7186db6f93264cb4a6732b755bacf4a8/module/res/drawable-nodpi/ic_launcher_artwork.png" width="120" alt="Nagram 定时播放模块图标">
+<img src="https://raw.githubusercontent.com/shitianyaa/NagramXVideoTimerLSP/main/module/res/drawable-nodpi/ic_launcher_artwork.png" width="120" alt="TG后台听视频图标">
 
-# Nagram 定时播放
+# TG后台听视频
 
-**为 Nagram、NagramX 和 Telegram 提供后台听视频与音视频定时关闭。**
+**为 Telegram、Nagram、NagramX 提供后台听视频与音视频定时关闭（Telegram 实验性支持）。**
 
-[最新版本](https://github.com/Xposed-Modules-Repo/com.shitianyaa.nagramx.videotimer/releases/latest) · [全部版本](https://github.com/Xposed-Modules-Repo/com.shitianyaa.nagramx.videotimer/releases) · [源码与反馈](https://github.com/shitianyaa/NagramXVideoTimerLSP)
+[![LSPosed](https://img.shields.io/badge/Powered_by-LSPosed-E87DA6?style=flat-square&logo=android&logoColor=white)](#兼容范围)
+[![Android 8.0+](https://img.shields.io/badge/Android-8.0%2B-3DDC84?style=flat-square&logo=android&logoColor=white)](#兼容范围)
+[![libxposed API 102](https://img.shields.io/badge/libxposed_API-102-blueviolet?style=flat-square&logo=openjdk&logoColor=white)](#兼容范围)
+[![Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-green?style=flat-square&logo=opensourceinitiative&logoColor=white)](LICENSE)
+
+[![最新发布](https://img.shields.io/github/v/release/Xposed-Modules-Repo/com.shitianyaa.nagramx.videotimer?style=flat-square&color=E87DA6&logo=github&logoColor=white)](https://github.com/Xposed-Modules-Repo/com.shitianyaa.nagramx.videotimer/releases/latest)
+[![下载量](https://img.shields.io/github/downloads/Xposed-Modules-Repo/com.shitianyaa.nagramx.videotimer/total?style=flat-square&color=orange&logo=github&logoColor=white&label=Downloads)](https://github.com/Xposed-Modules-Repo/com.shitianyaa.nagramx.videotimer/releases)
 
 </div>
 
-## 安装和升级
+---
 
-需要 **Android 8.0（API 26）或以上**，以及支持 **libxposed API 102** 的 LSPosed。模块包名为 `com.shitianyaa.nagramx.videotimer`。
+## 安装
 
-| 你使用的宿主 | 下载版本 |
+1. 按下方的版本说明选择模块 APK 并安装。[LSPosed 模块下载](https://github.com/Xposed-Modules-Repo/com.shitianyaa.nagramx.videotimer/releases/latest)
+2. 在 LSPosed 中启用「TG后台听视频」，勾选正在使用的宿主应用。
+3. 强制停止宿主应用，再重新打开。
+
+模块通过 LSPosed 管理，播放和定时都在宿主应用内操作。
+
+**1.3.5（10305）** 支持官网分发的 Nagram 和 NagramX，并实验性支持原版 Telegram（Play 与官网包名）。使用 NiagramX 的用户可继续安装 [1.3.1（10301）](https://github.com/Xposed-Modules-Repo/com.shitianyaa.nagramx.videotimer/releases/tag/10301-1.3.1)。
+
+1.3.2 移除了模块热重载入口和配置。更新模块后，请强制停止并重新打开宿主应用。
+
+模块仓库正式包从 1.1.1 起可直接覆盖升级；1.0.0 至 1.1.0 的旧包不能直接覆盖。自建 Debug 包与正式包签名不同，不能覆盖。遇到签名不匹配，请保留现有安装，改用测试设备或独立测试环境。
+
+## 功能入口
+
+| 想做什么 | 在哪点 |
 | --- | --- |
-| Nagram（`xyz.nextalone.nagram`） | [1.3.4（10304）](https://github.com/Xposed-Modules-Repo/com.shitianyaa.nagramx.videotimer/releases/tag/10304-1.3.4) |
-| NagramX（`nu.gpu.nagram`） | [1.3.4（10304）](https://github.com/Xposed-Modules-Repo/com.shitianyaa.nagramx.videotimer/releases/tag/10304-1.3.4) |
-| Telegram（`org.telegram.messenger`、`org.telegram.messenger.web`，实验性支持 13.4.6 构建 74211 与 13.5.0 构建 74949） | [1.3.4（10304）](https://github.com/Xposed-Modules-Repo/com.shitianyaa.nagramx.videotimer/releases/tag/10304-1.3.4) |
-| NiagramX（`top.nkbe.niagram`） | [1.3.1（10301）](https://github.com/Xposed-Modules-Repo/com.shitianyaa.nagramx.videotimer/releases/tag/10301-1.3.1)，这是支持 NiagramX 的版本 |
+| 后台听视频 | 打开普通视频 → 设置菜单 → **听视频** |
+| 给视频设定时 | 听视频页右上角的定时按钮 |
+| 给音乐或音频文件设定时 | 开始播放 → 点顶部播放栏展开播放器 → 右下角 **⋮** → 第一项 **定时关闭** |
+| 修改或取消定时 | 回到同一个定时入口。音频菜单会显示剩余时间，点进去可以改时长或取消 |
 
-1. 在对应版本的 **Assets** 中下载并安装 `NagramTimer-v<版本>-release.apk`。
-2. 打开 LSPosed，在「模块」中启用「Nagram 定时播放」，勾选你实际使用的宿主应用。
-3. 在 Android 应用信息页强制停止宿主，然后重新打开。所有功能都从宿主进入，模块没有独立桌面入口。
+### 听视频
 
-官方 **1.3.4** 与官方 **1.3.3** 使用相同的签名证书，可直接覆盖升级。旧版 `1.0.0` 至 `1.1.0` 以及自建 Debug 包使用不同签名，不能直接覆盖。若系统提示签名不一致，先确认 APK 的来源。
+点「听视频」后会以圆角浮动卡片形式从当前进度继续播。页面支持调倍速、拖进度、切换上一条或下一条，右下角列表按钮能打开当前聊天的共享视频（自动居中定位并高亮当前条）。点卡片上方暗色区域、左上角向下箭头、系统返回键或顶部下拉都能离开并继续后台收听，点聊天顶部播放栏就能回来；想接着看画面，点封面或「返回画面」。
 
-从 1.3.2 起，安装或升级模块后都需要重新启动宿主。之前已打开的宿主进程不会自动载入新版。
+列表底部出现「加载更多视频」时，点击可继续加载当前会话的视频。列表只包含视频，条数可能少于 Telegram「媒体」页里图片和视频的合计。宿主有清晰缩略图时，列表会用它替换低清预览。
 
-## 后台听视频
+点右上角的定时按钮，可以选时长，也可以选「当前视频播放结束后」。如果设的是时长，切换视频后会接着倒计时。宿主有内置视频定时时，听视频页会使用宿主的定时功能。
 
-1. 在聊天或「我的收藏」里打开一条普通视频。
-2. 打开视频页右上角的菜单，选择 **听视频**。音频从当前播放位置继续，浮动卡片可以暂停、调整倍速、拖动进度或切换上一条和下一条。
-3. 点左上角向下箭头、卡片外的暗色区域，或按系统返回键，即可收起页面并继续后台收听。也可以向下拖动卡片顶部收起。
-4. 点聊天顶部的播放栏可回到听视频页。想继续看视频时，点封面或 **返回画面**。
+<p align="center"><img src="https://raw.githubusercontent.com/shitianyaa/NagramXVideoTimerLSP/main/assets/screenshots/listen-video-timer.png" width="460" alt="听视频页右上角的定时按钮及剩余时间"></p>
 
-### 视频列表和封面
+### 音乐与音频文件
 
-点听视频页右下角的列表按钮，查看当前会话里的视频。列表打开时会定位到当前播放项并高亮。点一条视频即可切换。
+展开音乐播放器，点右下角「⋮」的第一项「定时关闭」。点预设时长直接启用，或者调好小时和分钟后点「应用」。两个定时面板都提供 15、30、45、60、90 分钟，自定义范围为 1 分钟到 23 小时 59 分钟。小时选 0 时，分钟从 1 开始。
 
-- 列表底部出现 **加载更多视频** 时，点击可继续翻页。若显示「加载失败，点此重试」，可直接在底部重试。
-- 「我的收藏」等会话的「媒体」页可能把图片和视频一起计数。听视频列表只显示视频，比较数量时请使用宿主的纯视频筛选。
-- 宿主提供清晰缩略图时，加载完成后会替换低清预览。遇到只有低清缩略图的视频，列表会保留能取得的预览。
-- 「本地完整文件」与「未完整下载」表示视频文件的本地状态。预览图和视频本体分别加载。
+比如设了 30 分钟，暂停、下载和缓冲的时间都不算。同一账号换歌也能接着计时。累计播够 30 分钟后，播放器会暂停并保留进度。
 
-系统媒体卡片会按当前队列显示可用的切换方向。如果某个方向没有按钮，可以回到听视频页，查看列表里是否还有视频可加载。
+定时适用于音乐和音频文件。切到语音、视频或另一个播放账号时，定时会取消。关掉播放器或重启宿主应用也会清除定时。
 
-### 视频定时
-
-点听视频页右上角的定时按钮，可设定播放时长，也可选择 **当前视频播放结束后** 停止。按时长定时期间切换视频，会沿用剩余时间。再次打开同一入口，可以调整时长或取消。宿主具备内置视频定时时，听视频页会使用宿主提供的定时功能。
-
-<p align="center"><img src="https://raw.githubusercontent.com/shitianyaa/NagramXVideoTimerLSP/20e621df7186db6f93264cb4a6732b755bacf4a8/assets/screenshots/listen-video-timer.png" width="420" alt="听视频页右上角的定时按钮与剩余时间"></p>
-
-## 音乐和音频文件定时
-
-1. 开始播放音乐或音频文件，点聊天顶部的播放栏，展开完整播放器。
-2. 点右下角 **⋮**，选择 **定时关闭**。
-3. 可直接选 **15、30、45、60、90 分钟**，或调整小时和分钟后点 **应用**。自定义范围是 **1 分钟至 23 小时 59 分钟**。小时为 0 时，分钟从 1 开始。
-4. 菜单会显示剩余时间。重新打开定时面板，可调整或取消。
-
-音频定时按实际播放时间累计。暂停、等待下载或缓冲时暂停计时，同一账号切歌会沿用剩余时间。到期后暂停播放并保留进度。切到聊天语音、视频或另一个账号，或者关闭播放器、重启宿主时，音频定时会清除。
-
-只想听完当前曲目时，可以在宿主播放器左下角的循环／随机菜单里选择 **播放一次**。
+只想听完这一首时，可以用宿主的「播放一次」，位于播放器左下角的循环／随机播放菜单。
 
 <div align="center">
-<img src="https://raw.githubusercontent.com/shitianyaa/NagramXVideoTimerLSP/20e621df7186db6f93264cb4a6732b755bacf4a8/assets/screenshots/audio-timer-menu.png" width="190" alt="音乐播放器更多菜单中的定时关闭入口">
-<img src="https://raw.githubusercontent.com/shitianyaa/NagramXVideoTimerLSP/20e621df7186db6f93264cb4a6732b755bacf4a8/assets/screenshots/audio-timer-panel.png" width="270" alt="音频定时面板的预设时长、自定义时长和取消按钮">
+<img src="https://raw.githubusercontent.com/shitianyaa/NagramXVideoTimerLSP/main/assets/screenshots/audio-timer-menu.png" width="180" alt="音乐播放器右下角更多菜单的第一项为定时关闭">
+<img src="https://raw.githubusercontent.com/shitianyaa/NagramXVideoTimerLSP/main/assets/screenshots/audio-timer-panel.png" width="265" alt="音乐定时面板的预设、自定义时长、应用和取消按钮">
 </div>
 
-截图来自 1.3.1 的历史版本，用于说明菜单入口和按钮位置。
+以上是发布 1.3.1 时记录的 Niagram 13.2.2 真机截图，仅用于说明入口。
 
 ## 兼容范围
 
-| 宿主版本 | 已验证的内容 |
-| --- | --- |
-| Nagram **13.4.6（1267）** | 听视频列表分页、封面预览。 |
-| Nagram **13.4.4（1266）** | 较早的调试构建验证了后台听视频及页内、系统媒体切换。 |
-| NagramX **12.9.2-4335a2e（1260）** | 1.3.1 记录了视频切换、跨视频定时、顶部播放栏、系统媒体控制和返回画面。 |
+模块要求 **Android 8.0 或以上**，以及支持 **libxposed API 102** 的 LSPosed。模块包名为 `com.shitianyaa.nagramx.videotimer`。
 
-当前适配范围为单 APK 安装的宿主。宿主更新可能改变菜单或播放接口。如果更新后入口消失，请在反馈里附上新的宿主版本和构建号。
+| 宿主 | 真机版本 | 验证内容 |
+| --- | --- | --- |
+| Nagram（`xyz.nextalone.nagram`） | `13.4.6`（1267） | 实测听视频列表分页和封面预览。 |
+| Nagram（`xyz.nextalone.nagram`） | `13.4.4`（1266） | 较早的 Debug 构建验证了后台听视频及页内、系统媒体切换。 |
+| NagramX（`nu.gpu.nagram`） | `12.9.2-4335a2e`（1260） | 公开版 1.3.1 记录了视频切换、跨视频定时、顶部播放栏、系统媒体控制和返回画面。 |
 
-## 常见问题
+1.3.4 扩展了原版 Telegram Android 的实验性适配，支持 `org.telegram.messenger` 与官网版 `org.telegram.messenger.web`，兼容 13.4.6（74211）与 13.5.0（74949），并支持读取分包安装的 DEX 指纹。使用时请确认 LSPosed 的模块作用域中已勾选对应宿主，再强制停止并重新打开应用。首次启动或解析规则更新后，模块会显示兼容性检测结果。
 
-### 安装后找不到「听视频」
+兼容检查可通过下方的 JVM 回归命令运行。
 
-检查 LSPosed 模块是否启用、作用域是否勾选了正确的宿主，再强制停止宿主并重新打开。请用普通视频测试菜单入口。
+听视频时，系统媒体卡片只显示队列里有视频可切的方向。卡片上找不到切换按钮时，也可以从「听视频」页切换。
 
-### 列表没显示媒体页的全部条目
+## 构建与反馈
 
-视频列表按页加载。先看底部有无「加载更多视频」，再与宿主单独筛选出的纯视频数量对照。若纯视频数量仍不同，请在反馈里提供两边的数量及进入列表的步骤。
+本地构建建议使用 **JDK 21**。Android SDK 默认使用 `platforms;android-37.0` 和 `build-tools;37.0.0`。可用 `JAVA_HOME` 指定 JDK，用 `ANDROID_HOME` 或 `ANDROID_SDK_ROOT` 指定 SDK。[构建版本配置](https://github.com/shitianyaa/NagramXVideoTimerLSP/blob/main/module.properties)
 
-### 卸载或重装前怎么确认下载的是正式包
+首次构建会下载并校验 DexKit 依赖。构建脚本直接调用 JDK 和 Android SDK 工具完成编译、16 KB 页对齐与签名校验。[依赖清单](https://github.com/shitianyaa/NagramXVideoTimerLSP/blob/main/module/deps.manifest) · [构建工具](https://github.com/shitianyaa/NagramXVideoTimerLSP/blob/main/module/tools/ModuleBuild.java)
 
-从本仓对应的 Release 下载文件名以 `-release.apk` 结尾的附件。1.3.4 在本仓和源码仓发布的 APK 内容相同。
+```powershell
+.\build.ps1
+.\build.ps1 -Release
+.\module\test\run_test.ps1
+```
 
-## 更新记录和问题反馈
+```bash
+bash build.sh
+bash build.sh --release
+bash module/test/run_test.sh
+```
 
-- [版本更新日志](https://github.com/shitianyaa/NagramXVideoTimerLSP/blob/main/CHANGELOG.md)
-- [源码仓库](https://github.com/shitianyaa/NagramXVideoTimerLSP)
-- [提交问题](https://github.com/shitianyaa/NagramXVideoTimerLSP/issues/new)
+默认构建输出 `build/NagramTimer-v<版本>-debug.apk`，指定 `-Release` 或 `--release` 时输出 `build/NagramTimer-v<版本>-release.apk`。设置 `REQUIRE_RELEASE_SIGNING=true` 可要求 Release 构建使用配置的正式签名。[签名配置示例](https://github.com/shitianyaa/NagramXVideoTimerLSP/blob/main/keystore.properties.example)
 
-反馈时请写明 **模块版本、宿主版本及构建号、Android 和 LSPosed 版本、复现步骤**。有条件时附对应时段的 LSPosed 日志，并删去账号、会话名称等个人信息。
+发布标签采用 `versionCode-versionName`，如 `10305-1.3.5`。本地完成测试和正式签名构建后，将同一份 APK 与更新日志说明同步发布到源码仓与 LSPosed 模块仓库，并保持两仓 `README.md` 一致。
+
+在 GitHub Issues 反馈时，请附上宿主版本、构建号、LSPosed 版本和模块日志。
+
+[更新日志](https://github.com/shitianyaa/NagramXVideoTimerLSP/blob/main/CHANGELOG.md) · [GitHub Issues](https://github.com/shitianyaa/NagramXVideoTimerLSP/issues) · [Apache License 2.0](https://github.com/shitianyaa/NagramXVideoTimerLSP/blob/main/LICENSE)
